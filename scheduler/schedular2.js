@@ -1,7 +1,7 @@
 const cron = require("node-cron");
 const fs = require("fs");
 const path = require("path");
-const invoices = require("../data/invoices");
+const invoices = require("../data/invoices.json");
 
 const archieveInvoicesTask = () => {
   try {
@@ -15,17 +15,16 @@ const archieveInvoicesTask = () => {
       });
     }
     fs.writeFileSync(
-      path.join(__dirname, "./", "data", "invoices.json"),
-      json.stringify(invoices),
+      path.join(__dirname, "../", "data", "invoices.json"),
+      JSON.stringify(invoices),
       "utf-8",
     );
     fs.writeFileSync(
-      path.join(__dirname, "./", "data", "archieve.json"),
-      json.stringify(invoicesPaid),
+      path.join(__dirname, "../", "data", "archieve.json"),
+      JSON.stringify(invoicesPaid),
       "utf-8",
     );
-    console.log("CHECK This", invoicesPaid, invoices);
-  } catch (err) {throw new Error("Something went wrong")}
+  } catch (err) {throw new Error(err)}
 };
 
 cron.schedule(" * * * * * ", archieveInvoicesTask);
